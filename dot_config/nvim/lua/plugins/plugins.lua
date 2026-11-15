@@ -98,6 +98,15 @@ return {
     },
   },
   {
+    "esmuellert/codediff.nvim",
+    cmd = "CodeDiff",                         -- diff library is auto-downloaded on first use
+    keys = {
+      { "<leader>gv", "<cmd>CodeDiff<CR>",         desc = "Review changes (CodeDiff)" },
+      { "<leader>gh", "<cmd>CodeDiff history<CR>", desc = "File history (CodeDiff)" },
+    },
+    opts = {},
+  },
+  {
     "tpope/vim-surround",
 
     -- Load on first normal/visual/insert keystroke in a real buffer
