@@ -12,3 +12,11 @@
 	rebase = true
 [rerere]
 	enabled = true
+{{- if eq .chezmoi.os "linux" }}
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential
+{{- end }}
