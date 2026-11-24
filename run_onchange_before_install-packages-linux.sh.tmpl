@@ -4,9 +4,36 @@
 set -euo pipefail
 
 sudo apt-get update
-sudo apt-get install -y zsh git curl tmux fzf fd-find ripgrep build-essential unzip
+sudo apt-get install -y zsh git curl gpg tmux fzf fd-find ripgrep build-essential unzip
+
+# gh and Node LTS from upstream apt repos; the distro versions are too old
+sudo install -d -m 0755 /etc/apt/keyrings
+if [ ! -f /etc/apt/sources.list.d/github-cli.list ]; then
+  curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg >/dev/null
+  sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
+  echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list >/dev/null
+fi
+# Ubuntu Pro ESM ships a stale gh at priority 510, which beats the upstream repo
+printf 'Package: gh\nPin: origin cli.github.com\nPin-Priority: 600\n' | sudo tee /etc/apt/preferences.d/github-cli >/dev/null
+if [ ! -f /etc/apt/sources.list.d/nodesource.list ]; then
+  curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | sudo gpg --dearmor --yes -o /etc/apt/keyrings/nodesource.gpg
+  echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_26.x nodistro main" | sudo tee /etc/apt/sources.list.d/nodesource.list >/dev/null
+fi
+sudo apt-get update
+sudo apt-get install -y gh nodejs
 
 mkdir -p "$HOME/.local/bin"
+
+# uv from its GitHub release, checksum-verified
+command -v uv >/dev/null || [ -x "$HOME/.local/bin/uv" ] || {
+  case "$(uname -m)" in aarch64|arm64) uv_target=aarch64-unknown-linux-gnu ;; *) uv_target=x86_64-unknown-linux-gnu ;; esac
+  uv_tmp="$(mktemp -d)"
+  curl -fsSL -o "$uv_tmp/uv-$uv_target.tar.gz" "https://github.com/astral-sh/uv/releases/latest/download/uv-$uv_target.tar.gz"
+  curl -fsSL -o "$uv_tmp/uv-$uv_target.tar.gz.sha256" "https://github.com/astral-sh/uv/releases/latest/download/uv-$uv_target.tar.gz.sha256"
+  (cd "$uv_tmp" && sha256sum -c "uv-$uv_target.tar.gz.sha256" && tar xzf "uv-$uv_target.tar.gz")
+  install -m 755 "$uv_tmp/uv-$uv_target/uv" "$uv_tmp/uv-$uv_target/uvx" "$HOME/.local/bin/"
+  rm -rf "$uv_tmp"
+}
 # Debian ships fd as fdfind
 command -v fd >/dev/null || ln -sf "$(command -v fdfind)" "$HOME/.local/bin/fd"
 
