@@ -1,0 +1,2 @@
+# Opt out of telemetry in tools that honor https://consoledonottrack.com
+export DO_NOT_TRACK=1

@@ -10,6 +10,7 @@ Set-Alias vim nvim
 Set-Alias g git
 
 $env:EDITOR = "nvim"
+$env:DO_NOT_TRACK = "1"
 Invoke-Expression (& { (zoxide init powershell | Out-String) })
 
 # Terminal-Icons and PSFzf are slow to import (~1s combined), so load them

@@ -5,6 +5,7 @@ README.md
 .oh-my-zsh
 .tmux
 .tmux.conf
+.zshenv
 .zshrc
 {{ else }}
 Documents/PowerShell
@@ -17,4 +18,8 @@ Documents/WindowsPowerShell
 
 {{ if ne .chezmoi.os "darwin" }}
 .zprofile
+{{ end }}
+
+{{ if ne .chezmoi.os "linux" }}
+.config/environment.d
 {{ end }}
