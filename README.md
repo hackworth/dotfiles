@@ -18,8 +18,8 @@ Open a new terminal when it finishes.
 sudo apt-get update && sudo apt-get install -y curl git && sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply hackworth
 ```
 
-Installs zsh, tmux, fzf, fd, ripgrep, zoxide, neovim and tree-sitter, and makes zsh
-your login shell. Log out and back in when it finishes.
+Installs zsh, tmux, fzf, fd, ripgrep, zoxide, neovim, tree-sitter, gh, Node and uv,
+and makes zsh your login shell. Log out and back in when it finishes.
 
 ## Windows
 
@@ -37,6 +37,8 @@ prompt to install it.
 ## After setup
 
 - nvim and tmux install their plugins on first launch.
+- `~/.ssh/authorized_keys` isn't managed here. On the servers, the Ansible `common` role
+  in hackworth/Internal owns it, because it also adds the AAP automation key.
 - The repo is cloned over HTTPS. Once 1Password's SSH agent is set up, switch to SSH
   so you can push:
   `chezmoi git -- remote set-url origin git@github.com:hackworth/dotfiles.git`
