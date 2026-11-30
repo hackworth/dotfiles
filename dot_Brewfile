@@ -1,23 +1,17 @@
 tap "morantron/tmux-fingers"
 tap "smudge/smudge"
+tap "deskflow/tap"
+tap "hashicorp/tap"
+tap "stablyai/orca"
+tap "viceverse-cz/serein"
+# Static checker for GitHub Actions workflow files
+brew "actionlint"
 # Automate deployment, configuration, and upgrading
 brew "ansible"
-# Automatic configure script builder
-brew "autoconf"
-# Tool for generating GNU Standards-compliant Makefiles
-brew "automake"
-# Collection of portable C++ source libraries
-brew "boost"
-# Library for USB device access
-brew "libusb"
 # Atmel AVR MCU programmer
 brew "avrdude"
 # Manage your dotfiles across multiple diverse machines, securely
 brew "chezmoi"
-# Powerful, clean, object-oriented scripting language
-brew "ruby"
-# Dependency manager for Cocoa projects
-brew "cocoapods"
 # Tools to create, check and label file systems of the FAT family
 brew "dosfstools"
 # Make creating custom firmwares for ESP32/ESP8266 super easy
@@ -26,60 +20,44 @@ brew "esphome"
 brew "fd"
 # Command-line fuzzy finder written in Go
 brew "fzf"
-# Fast, simple fuzzy text selector with an advanced scoring algorithm
-brew "fzy"
 # GitHub command-line tool
 brew "gh"
 # Distributed revision control system
 brew "git"
+# Audit git repos for secrets
+brew "gitleaks"
 # Open source programming language to build simple/reliable/efficient software
 brew "go"
 # Improved top (interactive process viewer)
 brew "htop"
-# Tool to measure maximum TCP and UDP bandwidth
-brew "iperf"
-# Generic library support script
-brew "libtool"
 # Like sed, awk, cut, join & sort for name-indexed data such as CSV
 brew "miller"
 # Deep clean and optimize your Mac
 brew "mole"
-# Remote terminal application
-brew "mosh", args: ["HEAD"]
-# Incremental parsing library
-brew "tree-sitter"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
-# Development kit for the Java programming language
-brew "openjdk@17"
-# Package compiler and linker metadata toolkit
-brew "pkgconf"
 # Command-line shell and scripting language
 brew "powershell"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.13"
+# Fast, efficient and secure backup program
+brew "restic"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
-# Tool to create intelligent and beautiful documentation
-brew "sphinx-doc"
 # Powerful free data recovery utility
 brew "testdisk"
+# Terraform
+brew "hashicorp/tap/terraform"
 # Terminal multiplexer
 brew "tmux"
 # Parser generator tool
 brew "tree-sitter-cli"
-# Vi 'workalike' with many additional features
-brew "vim"
 # Internet file retriever
 brew "wget"
 # Library to create, extract, and modify Windows Imaging files
 brew "wimlib"
 # Feature-rich command-line audio/video downloader
 brew "yt-dlp"
-# Pluggable terminal workspace, with terminal multiplexer as the base feature
-brew "zellij"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # UNIX shell (command interpreter)
@@ -88,8 +66,6 @@ brew "zsh"
 cask "1password"
 # Command-line interface for 1Password
 cask "1password-cli"
-# Memory training application
-cask "anki"
 # Multi-cloud backup application
 cask "arq"
 # Integrated CAD, CAM, CAE, and PCB software
@@ -104,47 +80,26 @@ cask "claude-code"
 cask "codex"
 # Brings the power of Copilot coding agent directly to your terminal
 cask "copilot-cli"
-# Online diagram software
-cask "drawio"
-# Menu Bar app to perform common Home Assistant functions
-cask "ha-menu"
-# Homebrew's official GUI
-cask "homebrew-app"
+# Mouse and keyboard sharing utility
+cask "deskflow/tap/deskflow"
 # Free and open-source media player
 cask "iina"
-# Electronics design automation suite
-cask "kicad"
-# Utility that shows the latest app updates
-cask "latest"
 # Mouse utility to add gesture functions and smooth scrolling to 3rd party mice
 cask "mac-mouse-fix"
-# Multi-platform web browser
-cask "microsoft-edge"
-# Music tagger
-cask "musicbrainz-picard"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
-# Remote desktop
-cask "parsec"
-# Collaboration platform for API development
-cask "postman"
-cask "powershell"
+# IDE for orchestrating AI coding agents across terminals and worktrees
+cask "stablyai/orca/orca"
 # Minecraft launcher
 cask "prismlauncher"
-# G-code generator for 3D printers (RepRap, Makerbot, Ultimaker etc.)
-cask "prusaslicer"
-# Control your tools with a few keystrokes
-cask "raycast"
-# Tool that provides consistent, highly configurable symbols for apps
-cask "sf-symbols"
+# Experimental native Discord client
+cask "viceverse-cz/serein/serein"
 # Instant messaging application focusing on security
 cask "signal"
-# 3D printer and slicing GUI
-cask "ultimaker-cura"
+# Application launcher and productivity tool
+cask "tinycast"
 # Open-source code editor
 cask "visual-studio-code"
-# Multimedia player
-cask "vlc"
 vscode "catppuccin.catppuccin-vsc"
 vscode "chouzz.vscode-better-align"
 vscode "docker.docker"
@@ -158,6 +113,7 @@ vscode "hashicorp.hcl"
 vscode "hashicorp.terraform"
 vscode "keesschollaart.vscode-home-assistant"
 vscode "mechatroner.rainbow-csv"
+vscode "ms-vscode.cpp-devtools"
 vscode "ms-azuretools.vscode-azureterraform"
 vscode "ms-azuretools.vscode-containers"
 vscode "ms-azuretools.vscode-docker"
@@ -178,5 +134,6 @@ vscode "redhat.ansible"
 vscode "redhat.vscode-yaml"
 vscode "rosshamish.kuskus-kusto-syntax-highlighting"
 vscode "shardulm94.trailing-spaces"
+vscode "shd101wyy.markdown-preview-enhanced"
 vscode "tomphilbin.gruvbox-themes"
 vscode "vscodevim.vim"
