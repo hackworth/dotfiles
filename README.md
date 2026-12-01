@@ -47,4 +47,4 @@ prompt to install it.
 
 - Pull and apply changes: `chezmoi update`
 - Save new Homebrew installs: `brew bundle dump --force --file=$(chezmoi source-path)/dot_Brewfile`
-- Save nvim plugin updates: `chezmoi re-add ~/.config/nvim/lazy-lock.json`
+- Update nvim plugins: `:Lazy sync` (not pinned; each machine tracks latest)

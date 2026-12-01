@@ -22,3 +22,6 @@ Documents
 {{ if ne .chezmoi.os "linux" }}
 .config/environment.d
 {{ end }}
+
+# lazy.nvim writes this on every machine; plugins track latest instead of a pin
+.config/nvim/lazy-lock.json
